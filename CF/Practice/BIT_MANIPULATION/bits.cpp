@@ -76,6 +76,12 @@ int ncr(int n, int r)
 
 void solve()
 {
+    // the idea is like this between l and r 
+    // we need to find the smallest number with most
+    // no of bits set we start from l and we start setting 
+    // the smallest bits first and if the val <= r 
+    // we continue otherwise stop 
+    // time complexity is O(64) == constant
     int n;
     cin>>n;
     while(n--){
@@ -85,7 +91,7 @@ void solve()
         for(int i = 0;i<64;i++){
             if((ans | (1LL << i)) <= r){
                 ans = (ans | (1LL << i));
-            }
+            }   
             else break;
         }
         cout<<ans<<endl;
